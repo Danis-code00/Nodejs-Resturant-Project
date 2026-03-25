@@ -266,6 +266,36 @@ const placeOrderController = async(req, res) => {
     }
 }
 
+// GET ALL ORDERS
+const getAllOrdersController = async (req, res) => {
+    try {
+      const orders = await orderModel.find({}).populate('buyer', 'username email phone')
+      res.status(200).send({
+        success: true,
+        totalOrders: orders.length,
+        orders,
+      })
+    } catch (error) {
+      console.log(error)
+      res.status(500).send({
+        success: false,
+        message: 'Error in get all orders API',
+        error
+      })
+    }
+  }
+
+// GET MY ORDER
+const getMyOrdersController = async (req, res) => {
+  try {
+    const orders = await orderModel.find({ buyer: req.user.id }).sort({ createdAt: -1 })
+    res.status(200).send({ success: true, orders })
+  } catch (error) {
+    console.log(error)
+    res.status(500).send({ success: false, message: 'Error fetching orders', error })
+  }
+}
+
 //CHANGE ORDER STATUS
 const orderStatusController = async(req, res) => {
     try {
@@ -294,4 +324,5 @@ const orderStatusController = async(req, res) => {
 }
 
 
-module.exports={createFoodController, getAllFoodController, getFoodById , getFoodByResturantController, updateFoodController, deleteFoodController, placeOrderController,orderStatusController}
+module.exports={createFoodController, getAllFoodController, getFoodById , getFoodByResturantController, updateFoodController, 
+    deleteFoodController, placeOrderController,orderStatusController, getAllOrdersController, getMyOrdersController}

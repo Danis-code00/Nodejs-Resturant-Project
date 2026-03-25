@@ -5,7 +5,7 @@ const router = express.Router();
 
 
 const authMiddleware = require('../middlewares/authMiddleware');
-const { createResturantController, getAllResturantController, getResturantByIdController, deleteResturantController } = require('../controllers/resturantController');
+const { createResturantController, getAllResturantController, getResturantByIdController, deleteResturantController, updateResturantController } = require('../controllers/resturantController');
 
 
 
@@ -21,6 +21,9 @@ router.get('/getAll', getAllResturantController)
 
 //GET RESTORANT BY ID
 router.get('/get/:id', getResturantByIdController)
+
+//update restureants
+router.put('/update/:id', authMiddleware, updateResturantController)
 
 //Delete Restont
 

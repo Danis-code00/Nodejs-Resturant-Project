@@ -95,6 +95,20 @@ const getResturantByIdController = async (req, res) => {
   }
 };
 
+// UPDATE RESTURANTS
+const updateResturantController = async (req, res) => {
+    try {
+      const updated = await resturantModel.findByIdAndUpdate(req.params.id, req.body, { new: true })
+      res.status(200).send({ 
+        success: true, message: 'Restaurant updated', updated 
+    })
+    } catch (error) {
+      res.status(500).send({ 
+        success: false, message: 'Error updating restaurant', error 
+    })
+    }
+  }
+
 // DELETE RESTURANR
 
 const deleteResturantController = async(req, res) => {
@@ -123,4 +137,4 @@ const deleteResturantController = async(req, res) => {
 }
 
 
-module.exports = {createResturantController, getAllResturantController, getResturantByIdController, deleteResturantController};
+module.exports = {createResturantController, getAllResturantController, getResturantByIdController, deleteResturantController, updateResturantController};

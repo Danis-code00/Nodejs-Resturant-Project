@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 const getUserController = async (req, res) => {
     try{
         //find user
-        const user = await userModel.findById({_id:req.user.id},{_id : 0})
+        const user = await userModel.findById({_id:req.user.id})
         //validation
         if(!user){
             return res.status(404).send({
@@ -21,7 +21,7 @@ const getUserController = async (req, res) => {
             user
         })
     }catch(error){
-        req.status(500).send({
+        res.status(500).send({
             success:false,
             message:'Error in get user API',
             error
@@ -160,7 +160,7 @@ const resetPasswordController = async (req, res) =>{
 //delete profile
 const deleteProfileController = async(req, res) => {
     try{
-        await userModel.findByIdAndDelete(req.params.id)
+        await userModel.findByIdAndDelete(req.user.id)
         return res.status(200).send({
             success:true,
             message:"Your account has been deleted",

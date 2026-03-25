@@ -13,11 +13,11 @@ const ordersSchema = new mongoose.Schema(
         payment:{},
         buyer:{
             type:mongoose.Schema.Types.ObjectId,
-            ref:'Users'
+            ref:'User'
         },
         status:{
             type:String,
-            enum:['preparing', 'prepare','on the way', 'delivered'],
+            enum:['preparing', 'prepared','on the way', 'delivered'],
             default:'preparing',
         },
             

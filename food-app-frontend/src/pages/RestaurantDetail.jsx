@@ -9,6 +9,7 @@ export default function RestaurantDetail() {
   const [foods, setFoods] = useState([])
   const [cart, setCart] = useState([]) // [{ food, qty }]
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [ordering, setOrdering] = useState(false)
   const [orderMsg, setOrderMsg] = useState('')
 
@@ -18,7 +19,7 @@ export default function RestaurantDetail() {
         setRestaurant(rRes.data?.data || null)
         setFoods(fRes.data?.food || [])
       })
-      .catch(console.error)
+      .catch(() => setError('Could not load restaurant. Please check your connection and try again.'))
       .finally(() => setLoading(false))
   }, [id])
 
@@ -64,6 +65,7 @@ export default function RestaurantDetail() {
   }
 
   if (loading) return <div style={s.center}>Loading…</div>
+  if (error) return <div style={{ ...s.center, color: '#991b1b' }}>{error}</div>
   if (!restaurant) return <div style={s.center}>Restaurant not found.</div>
 
   return (

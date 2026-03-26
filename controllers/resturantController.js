@@ -1,5 +1,4 @@
-// CREATE RESTORANT 
-const { response } = require('express');
+// CREATE RESTORANT
 const resturantModel = require('../models/resturantModel');
 
 const createResturantController = async (req, res) => {
@@ -37,16 +36,18 @@ const createResturantController = async (req, res) => {
 //GET ALL RESTURANT
 const getAllResturantController = async(req, res) => {
     try{
-        const resturants = await resturantModel.find({})
-        if(!resturants){
-            return res.status(404).send({
-                success:false,
-                message:'No resturant availiable'
-            })
-        }
+        const page = parseInt(req.query.page) || 1
+        const limit = parseInt(req.query.limit) || 10
+        const skip = (page - 1) * limit
+
+        const total = await resturantModel.countDocuments()
+        const resturants = await resturantModel.find({}).skip(skip).limit(limit)
+
         return res.status(200).send({
             success:true,
-            totalCount: resturants.length,
+            total,
+            page,
+            totalPages: Math.ceil(total / limit),
             resturants,
         })
     }catch(error){

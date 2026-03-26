@@ -1,5 +1,4 @@
 const mongoose = require('mongoose')
-const categoryModel = require('./categoryModel')
 
 const foodSchema = new mongoose.Schema(
     {
@@ -24,7 +23,8 @@ const foodSchema = new mongoose.Schema(
 
         },
         category:{
-            type:String,
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Category'
         },
         code:{
             type: String,

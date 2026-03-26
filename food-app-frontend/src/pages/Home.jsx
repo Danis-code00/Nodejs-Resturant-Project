@@ -8,12 +8,13 @@ export default function Home() {
   const navigate = useNavigate()
   const [restaurants, setRestaurants] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [search, setSearch] = useState('')
 
   useEffect(() => {
     getAllRestaurants()
       .then(({ data }) => setRestaurants(data?.resturants || []))
-      .catch(console.error)
+      .catch(() => setError('Could not load restaurants. Please check your connection and try again.'))
       .finally(() => setLoading(false))
   }, [])
 
@@ -53,7 +54,9 @@ export default function Home() {
       {/* Grid */}
       <div style={s.container}>
         <h2 style={s.sectionTitle}>All Restaurants</h2>
-        {loading ? (
+        {error ? (
+          <p style={s.error}>{error}</p>
+        ) : loading ? (
           <p style={s.msg}>Loading…</p>
         ) : filtered.length === 0 ? (
           <p style={s.msg}>No restaurants found.</p>
@@ -113,6 +116,7 @@ const s = {
   container: { maxWidth: '1100px', margin: '0 auto', padding: '2rem' },
   sectionTitle: { fontFamily: 'Georgia,serif', fontSize: '22px', fontWeight: '500', color: '#1a1107', marginBottom: '1.25rem' },
   msg: { color: '#888', textAlign: 'center', marginTop: '3rem' },
+  error: { color: '#991b1b', background: '#fee2e2', padding: '12px 16px', borderRadius: '8px', textAlign: 'center', marginTop: '2rem', fontSize: '14px' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' },
   card: { background: '#fff', borderRadius: '14px', overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.08)', cursor: 'pointer', transition: 'transform 0.2s' },
   imgWrap: { position: 'relative', height: '160px' },

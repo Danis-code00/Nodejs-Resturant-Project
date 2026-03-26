@@ -13,11 +13,12 @@ export default function Orders() {
   const navigate = useNavigate()
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     getMyOrders()
       .then(({ data }) => setOrders(data?.orders || []))
-      .catch(console.error)
+      .catch(() => setError('Could not load your orders. Please try again.'))
       .finally(() => setLoading(false))
   }, [])
 
@@ -30,7 +31,9 @@ export default function Orders() {
       </div>
 
       <div style={s.container}>
-        {loading ? (
+        {error ? (
+          <p style={s.error}>{error}</p>
+        ) : loading ? (
           <p style={s.msg}>Loading orders…</p>
         ) : orders.length === 0 ? (
           <div style={s.empty}>
@@ -108,6 +111,7 @@ const s = {
   navTitle: { color: '#f5e6c8', fontSize: '16px', fontWeight: '600' },
   container: { maxWidth: '700px', margin: '0 auto', padding: '2rem 1rem' },
   msg: { color: '#aaa', textAlign: 'center', marginTop: '3rem' },
+  error: { color: '#991b1b', background: '#fee2e2', padding: '12px 16px', borderRadius: '8px', textAlign: 'center', marginTop: '2rem', fontSize: '14px' },
   empty: { textAlign: 'center', marginTop: '4rem' },
   emptyIcon: { fontSize: '48px', margin: '0 0 12px' },
   emptyText: { fontSize: '16px', color: '#888', margin: '0 0 1.5rem' },

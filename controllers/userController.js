@@ -83,16 +83,22 @@ const updatePasswordController = async(req,res) =>{
         //get data from user
         const {oldPassword, newPassword }= req.body;
             if(!oldPassword || !newPassword){
-                return res.status(500).send({
+                return res.status(400).send({
                 success:false,
-                message: 'Please Provide OLD or New Password'
+                message: 'Please provide old and new password'
+                })
+            }
+            if(newPassword.length < 6){
+                return res.status(400).send({
+                    success:false,
+                    message: 'New password must be at least 6 characters'
                 })
             }
             const isMatch = await bcrypt.compare(oldPassword, user.password)
                     if(!isMatch)
-                        return res.status(500).send({
+                        return res.status(401).send({
                             success:false,
-                            message: "Invalid Old password"
+                            message: "Invalid old password"
                     });
                 // hashing password
                             const salt = await bcrypt.genSalt(10);
@@ -116,25 +122,27 @@ const updatePasswordController = async(req,res) =>{
     }
 }
 
-//reset password 
+//reset password
 const resetPasswordController = async (req, res) =>{
-    console.log("Body:", req.body); // ADD THIS
-    console.log("Email:", req.body.email);
-    console.log("Password:", req.body.newPassword);
-    console.log("Answer:", req.body.answer);
     try{
         const {email, newPassword, answer} = req.body;
         if(!email || !newPassword || !answer){
-            return res.status(500).send({
+            return res.status(400).send({
                 success:false,
-                message: 'Please provide all feilds'
+                message: 'Please provide all fields'
+            })
+        }
+        if(newPassword.length < 6){
+            return res.status(400).send({
+                success:false,
+                message: 'Password must be at least 6 characters'
             })
         }
         const user = await userModel.findOne({email, answer})
         if(!user){
-            return res.status(500).send({
+            return res.status(404).send({
                 success:false,
-                message:'User Not Found or Invalid Answer'
+                message:'User not found or invalid answer'
             })
         }
         // hashing password

@@ -11,6 +11,7 @@ export default function Profile() {
   const [pwForm, setPwForm] = useState({ oldPassword: '', newPassword: '' })
   const [msg, setMsg] = useState({ profile: '', pw: '' })
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [tab, setTab] = useState('profile') // 'profile' | 'password'
 
   useEffect(() => {
@@ -25,7 +26,10 @@ export default function Profile() {
           address: u?.address?.join(', ') || '',
         })
       })
-      .catch(() => navigate('/auth'))
+      .catch((err) => {
+        if (err?.response?.status === 401) navigate('/auth')
+        else setError('Could not load your profile. Please try again.')
+      })
       .finally(() => setLoading(false))
   }, [])
 
@@ -72,6 +76,7 @@ export default function Profile() {
   }
 
   if (loading) return <div style={s.center}>Loading…</div>
+  if (error) return <div style={{ ...s.center, color: '#991b1b' }}>{error}</div>
 
   return (
     <div style={s.page}>

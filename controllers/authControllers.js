@@ -9,17 +9,29 @@ const registerController = async(req,res) => {
         const {username, email, password, phone,address, answer} = req.body
         // validate
         if(!username || !email || !password || !phone || !address || !answer){
-            return res.status(500).send({
+            return res.status(400).send({
                 success:false,
-                message:'Please Provide all feilds'
+                message:'Please provide all fields'
+            })
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        if(!emailRegex.test(email)){
+            return res.status(400).send({
+                success:false,
+                message:'Please provide a valid email address'
+            })
+        }
+        if(password.length < 6){
+            return res.status(400).send({
+                success:false,
+                message:'Password must be at least 6 characters'
             })
         }
 
         // check user
-
         const existing = await userModel.findOne({email})
         if(existing){
-            return res.status(500).send({
+            return res.status(409).send({
                 success:false,
                 message: 'Email already registered'
             })
@@ -31,6 +43,7 @@ const registerController = async(req,res) => {
 
         // create new user
         const user = await userModel.create({username, email, password: hashedPassword, phone,address, answer})
+        user.password = undefined
         res.status(201).send({
             success:true,
             message: "Successfully Registered",
@@ -54,9 +67,9 @@ const loginController = async (req,res) => {
         const {email,password} = req.body
         //val;dation
         if(!email || !password){
-            return  res.status(500).send({
+            return res.status(400).send({
                 success:false,
-                message:'Please provide email or password'
+                message:'Please provide email and password'
             })
         }
         // check user
@@ -72,7 +85,7 @@ const loginController = async (req,res) => {
         //check user password | compare password
         const isMatch = await bcrypt.compare(password, user.password)
         if(!isMatch)
-            return res.status(500).send({
+            return res.status(401).send({
                 success:false,
                 message: "Invalid Credentials"
         })

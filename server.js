@@ -28,20 +28,20 @@ app.use((req, res, next) => {
 // http://localhost:8080
 app.use('/api/v1/test', require("./routes/testRoutes"));
 app.use('/api/v1/auth', require("./routes/authRoutes"));
-app.use('/api/v1/user', require ("./routes/userRoutes"));
-app.use('/api/v1/resturants', require ("./routes/resturantRoutes"));
-app.use('/api/v1/category', require ("./routes/categoryRoutes"));
-app.use('/api/v1/food', require ("./routes/foodRoutes"));
+app.use('/api/v1/user', require("./routes/userRoutes"));
+app.use('/api/v1/resturants', require("./routes/resturantRoutes"));
+app.use('/api/v1/category', require("./routes/categoryRoutes"));
+app.use('/api/v1/food', require("./routes/foodRoutes"));
 
 
-app.get('/', (req,res)=>{
-    return res.status(200).send("<h1>Welcom to food Server App API based project</h1>");
+app.get('/', (req, res) => {
+  return res.status(200).send("<h1>Welcom to food Server App API based project</h1>");
 })
 
 // Port 
 const PORT = process.env.PORT || 8080;
 
 // listen
-app.listen(PORT,() =>{
-    console.log(`Server running on ${PORT}`.white.bgCyan);
+app.listen(PORT, () => {
+  console.log(`Server running on ${PORT}`.white.bgCyan);
 });

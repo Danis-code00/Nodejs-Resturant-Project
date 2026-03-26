@@ -16,10 +16,10 @@ router.post('/create', authMiddleware, createFoodController)
 router.get('/getAll', getAllFoodController)
 
 //Get food by id
-router.get('/get/:id', authMiddleware, getFoodById )
+router.get('/get/:id', getFoodById )
 
 //Get food by restorant
-router.get('/getByResturant/:id', authMiddleware, getFoodByResturantController )
+router.get('/getByResturant/:id', getFoodByResturantController )
 
 // update Food
 router.put('/update/:id', authMiddleware, updateFoodController )

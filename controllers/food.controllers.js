@@ -58,7 +58,7 @@ const getAllFoodController = async(req, res) => {
         const skip = (page - 1) * limit
 
         const total = await foodModel.countDocuments()
-        const food = await foodModel.find({}).populate('category').skip(skip).limit(limit)
+        const food = await foodModel.find({}).populate({ path: 'category', strictPopulate: false }).skip(skip).limit(limit)
 
         res.status(200).send({
             success: true,
@@ -87,7 +87,7 @@ const getFoodById = async(req, res) => {
                 message: 'No foodId found'
             })
         }
-        const food = await foodModel.findById(foodId).populate('category')
+        const food = await foodModel.findById(foodId).populate({ path: 'category', strictPopulate: false })
         if(!food){
             return res.status(404).send({
                 success:false,
@@ -119,7 +119,7 @@ const getFoodByResturantController = async(req, res) => {
                 message: 'No foodId found'
             })
         }
-        const food = await foodModel.find({resturant:resturantId}).populate('category')
+        const food = await foodModel.find({resturant:resturantId}).populate({ path: 'category', strictPopulate: false })
         if(!food){
             return res.status(404).send({
                 success:false,
